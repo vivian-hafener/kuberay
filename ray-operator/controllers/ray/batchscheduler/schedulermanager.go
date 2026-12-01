@@ -16,6 +16,7 @@ import (
 	kuberneteswas "github.com/ray-project/kuberay/ray-operator/controllers/ray/batchscheduler/kubernetes-was"
 	_ "github.com/ray-project/kuberay/ray-operator/controllers/ray/batchscheduler/kubernetes-was/v1alpha3" // register the v1alpha3 WAS provider
 	schedulerplugins "github.com/ray-project/kuberay/ray-operator/controllers/ray/batchscheduler/scheduler-plugins"
+	slurmbridge "github.com/ray-project/kuberay/ray-operator/controllers/ray/batchscheduler/slurm-bridge"
 	"github.com/ray-project/kuberay/ray-operator/controllers/ray/batchscheduler/volcano"
 	"github.com/ray-project/kuberay/ray-operator/controllers/ray/batchscheduler/yunikorn"
 	"github.com/ray-project/kuberay/ray-operator/pkg/features"
@@ -74,6 +75,8 @@ func getSchedulerFactory(rayConfigs configapi.Configuration) (schedulerinterface
 			factory = &kaischeduler.KaiSchedulerFactory{}
 		case schedulerplugins.GetPluginName():
 			factory = &schedulerplugins.KubeSchedulerFactory{}
+		case slurmbridge.GetPluginName():
+			factory = &slurmbridge.SchedulerFactory{}
 		default:
 			return nil, fmt.Errorf("the scheduler is not supported, name=%s", rayConfigs.BatchScheduler)
 		}
